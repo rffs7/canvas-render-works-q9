@@ -226,7 +226,7 @@ def dia_dos_10_minutos(t):
             d.text((760, 620), "z z z", font=fonte(44), fill=CINZA, anchor="mm")
     else:
         p = ease(seg(t, 16, 17.5))
-        if p < 1:
+        if p < 0.25:
             deitado(d, 300, chao_c, CINZA, celular=True, fase=t)
         pts = draw_stickman(d, lerp(430, 470, p), chao_c, height=330, style=ANTIGA,
                             pose=pose_mix(SENTADO, "sentado_celular", p) if False else SENTADO)

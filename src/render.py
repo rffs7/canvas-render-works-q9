@@ -91,7 +91,7 @@ def renderizar(nome):
     t_capa, texto_capa, contador = CAPAS[slug]
     capa = fn(t_capa)
     d = ImageDraw.Draw(capa)
-    d.rectangle([0, 0, 1080, 330], fill=(5, 5, 5))
+    d.rectangle([0, 0, 1080, 375], fill=(5, 5, 5))
     texto_centro(d, texto_capa, cy=165, tamanho=84, cor=DOURADO, largura_max=960)
     f = fonte(38)
     tw = d.textlength(contador, font=f)
