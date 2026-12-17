@@ -1,0 +1,4 @@
+background #050505
+foreground #ffffff
+accent #d4af37
+muted #8a8d93

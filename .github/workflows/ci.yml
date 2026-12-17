@@ -1,0 +1,40 @@
+name: ci
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "scene to render"
+        required: true
+        default: "dia01"
+        type: choice
+        options: [dia01, dia31, dia46, all]
+concurrency:
+  group: render-queue
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow numpy
+      - name: render
+        run: |
+          cd src
+          if [ "${{ inputs.scene }}" = "all" ]; then
+            python3 render.py
+          else
+            python3 render.py "${{ inputs.scene }}"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-output
+          path: out/
+          retention-days: 7
